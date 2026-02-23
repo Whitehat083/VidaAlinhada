@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   Briefcase, 
@@ -353,7 +354,7 @@ function Author() {
         <FadeIn className="md:col-span-2">
           <div className="aspect-[4/5] bg-zinc-200 rounded-2xl overflow-hidden relative grayscale hover:grayscale-0 transition-all duration-700">
             <img 
-              src="https://picsum.photos/seed/pablo/800/1000" 
+              src="/download.jpg" 
               alt="Pablo Veros" 
               className="w-full h-full object-cover"
               referrerPolicy="no-referrer"
@@ -475,10 +476,13 @@ function CTA() {
           </p>
         </FadeIn>
         <FadeIn delay={0.2}>
-          <button className="bg-white text-[#111] px-10 py-5 rounded-xl font-semibold text-lg hover:bg-white/90 transition-colors shadow-2xl shadow-white/10 flex items-center gap-3 mx-auto">
+        <a href="https://www.instagram.com/pabloveros/p/DTWWfJKjG4C/?img_index=2">
+          <button  className="bg-white text-[#111] px-10 py-5 rounded-xl font-semibold text-lg hover:bg-white/90 transition-colors shadow-2xl shadow-white/10 flex items-center gap-3 mx-auto">
+          
             Iniciar meu realinhamento
             <ArrowRight className="w-5 h-5" />
           </button>
+          </a>
           <p className="mt-6 text-sm text-white/40 flex items-center justify-center gap-2">
             <Check className="w-4 h-4" /> Acesso imediato ao e-book
           </p>
