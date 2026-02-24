@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'motion/react';
 import { 
   Briefcase, 
   Clock, 
@@ -49,7 +49,7 @@ function Hero() {
       </FadeIn>
       <FadeIn delay={0.3}>
         <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
-          <a href="#checkout" className="bg-[#111] text-white px-8 py-4 rounded-lg font-medium hover:bg-black/80 transition-colors flex items-center gap-2 w-full sm:w-auto justify-center">
+          <a href="https://www.instagram.com/pabloveros/p/DTWWfJKjG4C/?img_index=2" className="bg-[#111] text-white px-8 py-4 rounded-lg font-medium hover:bg-black/80 transition-colors flex items-center gap-2 w-full sm:w-auto justify-center">
             Quero alinhar minha mente
             <ArrowRight className="w-4 h-4" />
           </a>
@@ -476,12 +476,12 @@ function CTA() {
           </p>
         </FadeIn>
         <FadeIn delay={0.2}>
-        <a href="https://www.instagram.com/pabloveros/p/DTWWfJKjG4C/?img_index=2">
-          <button  className="bg-white text-[#111] px-10 py-5 rounded-xl font-semibold text-lg hover:bg-white/90 transition-colors shadow-2xl shadow-white/10 flex items-center gap-3 mx-auto">
-          
+          <a 
+            href="https://www.instagram.com/pabloveros/p/DTWWfJKjG4C/?img_index=2"
+            className="bg-white text-[#111] px-10 py-5 rounded-xl font-semibold text-lg hover:bg-white/90 transition-colors shadow-2xl shadow-white/10 flex items-center justify-center gap-3 mx-auto w-fit"
+          >
             Iniciar meu realinhamento
             <ArrowRight className="w-5 h-5" />
-          </button>
           </a>
           <p className="mt-6 text-sm text-white/40 flex items-center justify-center gap-2">
             <Check className="w-4 h-4" /> Acesso imediato ao e-book
@@ -500,9 +500,44 @@ function Footer() {
   );
 }
 
+function StickyCTA() {
+  const { scrollY } = useScroll();
+  const [isVisible, setIsVisible] = useState(false);
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    // Show after scrolling past the hero section (approx 500px)
+    if (latest > 500) {
+      setIsVisible(true);
+    } else {
+      setIsVisible(false);
+    }
+  });
+
+  return (
+    <AnimatePresence>
+      {isVisible && (
+        <motion.div
+          initial={{ y: 100, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: 100, opacity: 0 }}
+          className="fixed bottom-6 left-0 right-0 px-6 z-50 flex justify-center pointer-events-none"
+        >
+          <a 
+            href="https://www.instagram.com/pabloveros/p/DTWWfJKjG4C/?img_index=2"
+            className="pointer-events-auto bg-[#111] text-white px-8 py-4 rounded-full font-medium hover:bg-black/80 transition-all shadow-2xl shadow-black/40 flex items-center justify-center gap-3 w-full max-w-sm text-sm border border-white/10 backdrop-blur-md"
+          >
+            Quero alinhar minha mente
+            <ArrowRight className="w-4 h-4" />
+          </a>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
 export default function App() {
   return (
-    <div className="min-h-screen selection:bg-black selection:text-white">
+    <div className="min-h-screen selection:bg-black selection:text-white pb-24">
       <Hero />
       <Problem />
       <Manifesto />
@@ -515,6 +550,7 @@ export default function App() {
       <FAQ />
       <CTA />
       <Footer />
+      <StickyCTA />
     </div>
   );
 }
