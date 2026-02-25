@@ -13,7 +13,8 @@ import {
   X, 
   ChevronDown, 
   ArrowRight,
-  Compass
+  Compass,
+  Quote
 } from 'lucide-react';
 
 const FadeIn = ({ children, delay = 0, className }: { children: React.ReactNode, delay?: number, className?: string, key?: React.Key }) => (
@@ -108,16 +109,25 @@ function Problem() {
 function Manifesto() {
   return (
     <section className="py-32 px-6 bg-[#111] text-white">
-      <div className="max-w-3xl mx-auto text-center">
+      <div className="max-w-4xl mx-auto text-center">
         <FadeIn>
-          <h2 className="text-sm font-medium tracking-widest uppercase text-white/50 mb-12">Manifesto</h2>
+          <h2 className="text-sm font-bold tracking-widest uppercase text-white/40 mb-16">O Nosso Manifesto</h2>
         </FadeIn>
-        <div className="space-y-6 text-2xl md:text-4xl font-serif italic text-white/80">
+        <div className="space-y-8 text-3xl md:text-5xl font-serif italic text-white/70 leading-tight">
           <FadeIn delay={0.1}><p>Não acredito em sucesso vazio.</p></FadeIn>
           <FadeIn delay={0.2}><p>Não acredito em prosperidade sem propósito.</p></FadeIn>
           <FadeIn delay={0.3}><p>Não acredito em sacrificar a família por dinheiro.</p></FadeIn>
-          <FadeIn delay={0.4}><p className="text-white not-italic font-sans font-semibold mt-12 text-3xl md:text-5xl tracking-tight">Acredito em crescer com Deus no centro.</p></FadeIn>
         </div>
+        <FadeIn delay={0.4}>
+          <div className="mt-20 pt-16 border-t border-white/10">
+            <p className="text-white font-sans font-semibold text-4xl md:text-6xl tracking-tight mb-6">
+              Acredito em crescer com Deus no centro.
+            </p>
+            <p className="text-xl text-white/50 font-sans max-w-2xl mx-auto">
+              Se você também pensa assim, você não está sozinho. Nós somos aqueles que constroem com propósito.
+            </p>
+          </div>
+        </FadeIn>
       </div>
     </section>
   );
@@ -189,31 +199,39 @@ function Transformation() {
   ];
 
   return (
-    <section className="py-24 px-6 bg-white border-y border-black/5">
-      <div className="max-w-4xl mx-auto">
+    <section className="py-32 px-6 bg-white border-y border-black/5">
+      <div className="max-w-5xl mx-auto">
         <FadeIn>
-          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-16 text-center">
+          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-24 text-center">
             A mudança que você vai experimentar
           </h2>
         </FadeIn>
         
-        <div className="bg-[#FAFAFA] rounded-2xl border border-black/5 overflow-hidden">
-          <div className="grid grid-cols-2 border-b border-black/5 bg-black/5 p-6">
-            <div className="font-semibold text-black/50 uppercase tracking-widest text-xs">Como você vive hoje</div>
-            <div className="font-semibold text-black uppercase tracking-widest text-xs pl-6 border-l border-black/10">Com a Vida Alinhada</div>
-          </div>
-          
-          <div className="divide-y divide-black/5">
+        <div className="max-w-4xl mx-auto">
+          <div className="grid grid-cols-2">
+            {/* Header */}
+            <div className="pb-8 pr-6 md:pr-16 text-right">
+              <span className="text-xs font-bold text-black/40 uppercase tracking-widest">Como você vive hoje</span>
+            </div>
+            <div className="pb-8 pl-6 md:pl-16 border-l-2 md:border-l-[3px] border-black/10">
+              <span className="text-xs font-bold text-black uppercase tracking-widest">Com a Vida Alinhada</span>
+            </div>
+
+            {/* Rows */}
             {rows.map((row, i) => (
-              <FadeIn key={i} delay={i * 0.1}>
-                <div className="grid grid-cols-2 p-6 items-center">
-                  <div className="text-black/60 pr-6">{row.before}</div>
-                  <div className="font-medium text-black pl-6 border-l border-black/5 flex items-center gap-3">
-                    <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                    {row.after}
-                  </div>
+              <React.Fragment key={i}>
+                <div className="pr-6 md:pr-16 py-8 md:py-10 text-right text-black/50 text-lg md:text-xl leading-relaxed">
+                  <FadeIn delay={i * 0.1}>
+                    {row.before}
+                  </FadeIn>
                 </div>
-              </FadeIn>
+                <div className="pl-6 md:pl-16 py-8 md:py-10 border-l-2 md:border-l-[3px] border-black/10 text-black font-medium text-lg md:text-xl leading-relaxed">
+                  <FadeIn delay={i * 0.1} className="flex items-center gap-4">
+                    <Check className="w-6 h-6 text-black/20 shrink-0 hidden sm:block" strokeWidth={2} />
+                    {row.after}
+                  </FadeIn>
+                </div>
+              </React.Fragment>
             ))}
           </div>
         </div>
@@ -300,48 +318,124 @@ function FaithAndPurpose() {
 }
 
 function ForWhom() {
+  const forWhom = [
+    "Quem busca crescimento com Deus no centro.",
+    "Quem quer viver e trabalhar com propósito.",
+    "Pessoas disciplinadas que se sentem estagnadas mentalmente.",
+    "Quem deseja paz sem abrir mão de construir algo grande."
+  ];
+
+  const notForWhom = [
+    "Quem busca atalhos vazios e fórmulas mágicas.",
+    "Quem quer apenas motivação superficial.",
+    "Quem acredita que sucesso financeiro é a única métrica de vida.",
+    "Quem não está disposto a olhar para dentro e mudar hábitos."
+  ];
+
   return (
-    <section className="py-24 px-6 max-w-4xl mx-auto">
-      <div className="grid md:grid-cols-2 gap-12">
-        <FadeIn>
-          <div className="bg-white border border-black/5 p-8 rounded-2xl shadow-sm">
-            <h3 className="text-sm font-bold tracking-widest uppercase text-black/40 mb-8">Para quem é</h3>
-            <ul className="space-y-4">
-              <li className="flex items-start gap-3">
-                <Check className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                <span className="text-black/80 font-medium">Quem busca crescimento com Deus no centro</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <Check className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                <span className="text-black/80 font-medium">Quem quer viver e trabalhar com propósito</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <Check className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                <span className="text-black/80 font-medium">Pessoas disciplinadas que se sentem estagnadas mentalmente</span>
-              </li>
-            </ul>
-          </div>
-        </FadeIn>
+    <section className="py-32 px-6 max-w-5xl mx-auto">
+      <FadeIn>
+        <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-24 text-center">
+          Para quem é — e para quem não é.
+        </h2>
+      </FadeIn>
+      
+      <div className="grid md:grid-cols-2 gap-16 md:gap-0 relative">
+        {/* Vertical divider for desktop */}
+        <div className="hidden md:block absolute top-0 bottom-0 left-1/2 w-px bg-black/10 -translate-x-1/2"></div>
         
-        <FadeIn delay={0.2}>
-          <div className="bg-[#FAFAFA] border border-black/5 p-8 rounded-2xl">
-            <h3 className="text-sm font-bold tracking-widest uppercase text-black/40 mb-8">Para quem não é</h3>
-            <ul className="space-y-4">
-              <li className="flex items-start gap-3">
-                <X className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
-                <span className="text-black/60">Quem busca atalhos vazios e fórmulas mágicas</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <X className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
-                <span className="text-black/60">Quem quer apenas motivação superficial</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <X className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
-                <span className="text-black/60">Quem acredita que sucesso financeiro é a única métrica de vida</span>
-              </li>
+        <div className="md:pr-16">
+          <FadeIn>
+            <div className="flex items-center gap-4 mb-10">
+              <div className="w-10 h-10 rounded-full bg-black/5 flex items-center justify-center">
+                <Check className="w-5 h-5 text-black" strokeWidth={2.5} />
+              </div>
+              <h3 className="text-2xl font-semibold">Este material é para você se:</h3>
+            </div>
+            <ul className="space-y-6">
+              {forWhom.map((item, i) => (
+                <li key={i} className="flex items-start gap-4">
+                  <div className="w-1.5 h-1.5 rounded-full bg-black mt-2.5 shrink-0"></div>
+                  <span className="text-black/80 text-lg leading-relaxed">{item}</span>
+                </li>
+              ))}
             </ul>
+          </FadeIn>
+        </div>
+        
+        <div className="md:pl-16 relative">
+          {/* Horizontal divider for mobile */}
+          <div className="md:hidden absolute -top-8 left-0 right-0 h-px bg-black/10"></div>
+          
+          <FadeIn delay={0.2}>
+            <div className="flex items-center gap-4 mb-10">
+              <div className="w-10 h-10 rounded-full bg-black/5 flex items-center justify-center">
+                <X className="w-5 h-5 text-black/40" strokeWidth={2.5} />
+              </div>
+              <h3 className="text-2xl font-semibold text-black/60">Não é para você se:</h3>
+            </div>
+            <ul className="space-y-6">
+              {notForWhom.map((item, i) => (
+                <li key={i} className="flex items-start gap-4">
+                  <div className="w-1.5 h-1.5 rounded-full bg-black/20 mt-2.5 shrink-0"></div>
+                  <span className="text-black/50 text-lg leading-relaxed">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </FadeIn>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Testimonials() {
+  const testimonials = [
+    {
+      text: "Eu sempre achei que precisava escolher entre crescer na carreira ou ter tempo para Deus e minha família. O Vida Alinhada me mostrou que o problema não era o trabalho, mas a forma como minha mente estava estruturada.",
+      author: "Marcos T.",
+      role: "Empreendedor"
+    },
+    {
+      text: "A leitura é rápida, mas o impacto é profundo. Consegui organizar minha rotina de uma forma que a ansiedade diminuiu drasticamente. Voltei a ter paz no final do dia.",
+      author: "Ana Carolina",
+      role: "Diretora de Marketing"
+    },
+    {
+      text: "Não é mais um livro sobre 'acordar às 5 da manhã'. É sobre propósito real. Me ajudou a reconectar meu trabalho com a minha fé de uma maneira muito prática e sem culpa.",
+      author: "Felipe S.",
+      role: "Desenvolvedor"
+    }
+  ];
+
+  return (
+    <section className="py-32 px-6 bg-[#FAFAFA] border-y border-black/5">
+      <div className="max-w-6xl mx-auto">
+        <FadeIn>
+          <div className="text-center mb-20">
+            <h2 className="text-sm font-bold tracking-widest uppercase text-black/40 mb-4">Depoimentos</h2>
+            <h3 className="text-3xl md:text-4xl font-semibold tracking-tight text-balance">
+              Quem já realinhou a mente
+            </h3>
           </div>
         </FadeIn>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          {testimonials.map((item, i) => (
+            <FadeIn key={i} delay={i * 0.1}>
+              <div className="bg-white p-8 rounded-2xl border border-black/5 h-full flex flex-col shadow-sm hover:shadow-md transition-shadow duration-300">
+                <Quote className="w-6 h-6 text-black/10 mb-6" />
+                <p className="text-black/70 leading-relaxed mb-8 flex-grow text-lg">
+                  "{item.text}"
+                </p>
+                <div className="pt-6 border-t border-black/5">
+                  <p className="font-semibold text-black">{item.author}</p>
+                  <p className="text-sm text-black/40">{item.role}</p>
+                </div>
+              </div>
+            </FadeIn>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -349,10 +443,10 @@ function ForWhom() {
 
 function Author() {
   return (
-    <section className="py-24 px-6 bg-white border-y border-black/5">
-      <div className="max-w-5xl mx-auto grid md:grid-cols-5 gap-12 items-center">
+    <section className="py-32 px-6 bg-white border-y border-black/5">
+      <div className="max-w-5xl mx-auto grid md:grid-cols-5 gap-16 items-center">
         <FadeIn className="md:col-span-2">
-          <div className="aspect-[4/5] bg-zinc-200 rounded-2xl overflow-hidden relative grayscale hover:grayscale-0 transition-all duration-700">
+          <div className="aspect-[4/5] bg-zinc-100 rounded-2xl overflow-hidden relative grayscale hover:grayscale-0 transition-all duration-700 shadow-sm border border-black/5">
             <img 
               src="/download.jpg" 
               alt="Pablo Veros" 
@@ -365,33 +459,37 @@ function Author() {
         
         <div className="md:col-span-3">
           <FadeIn>
-            <h2 className="text-3xl font-semibold tracking-tight mb-6">Quem é Pablo Veros</h2>
+            <h2 className="text-sm font-bold tracking-widest uppercase text-black/40 mb-4">Sobre o autor</h2>
+            <h3 className="text-4xl font-semibold tracking-tight mb-8">Pablo Veros</h3>
           </FadeIn>
-          <div className="space-y-4 text-lg text-black/70 leading-relaxed">
+          
+          <div className="space-y-6 text-lg text-black/70 leading-relaxed">
             <FadeIn delay={0.1}>
               <p>
-                Sou Pablo Veros, e há anos carrego no coração o desejo de ajudar pessoas a encontrarem paz, direção e propósito.
+                Durante muito tempo, acreditei que o sucesso exigia o sacrifício da minha paz.
               </p>
             </FadeIn>
             <FadeIn delay={0.2}>
               <p>
-                Durante muito tempo observei uma dor silenciosa — a dor de trabalhar sem sentido, de não conseguir aproveitar a família, de viver preocupado com tudo, menos consigo mesmo. Hoje entendo que não se trata apenas de sucesso financeiro, mas de viver alinhado — com Deus, com seus valores e com aquilo que realmente importa.
+                Eu conheço de perto a rotina de quem trabalha duro e entrega resultados, mas chega no fim do dia com a mente exausta e a sensação de que algo está fora do lugar. A dor silenciosa de conquistar coisas, mas sentir que está perdendo a si mesmo e o tempo com a família.
               </p>
             </FadeIn>
             <FadeIn delay={0.3}>
               <p>
-                Sou cristão, músico na casa do Senhor, e acredito profundamente que prosperidade não é apenas ter mais, mas saber se manter firme — sem perder a cabeça, sem se afastar de Deus, e sem esquecer quem você é.
+                Foi preciso parar e recalcular a rota. Entendi que prosperidade sem propósito é apenas vaidade. Como cristão e músico na casa do Senhor, percebi que o verdadeiro crescimento só acontece quando Deus é o centro de tudo.
               </p>
             </FadeIn>
             <FadeIn delay={0.4}>
               <p>
-                Venho do interior paulista, de um lar simples, o que me ensinou que, por mais que possamos conquistar, o mais valioso continua sendo aquilo que o dinheiro não compra: fé, família e caráter.
+                Vindo do interior paulista, de um lar simples, aprendi cedo que o dinheiro pode comprar conforto, mas nunca comprará fé, caráter e a paz de uma mesa cheia com quem amamos.
               </p>
             </FadeIn>
             <FadeIn delay={0.5}>
-              <p className="font-medium text-black mt-6">
-                Se você chegou até aqui, talvez esteja buscando algo além do comum — e é exatamente sobre isso que vamos caminhar juntos.
-              </p>
+              <div className="mt-8 p-6 bg-[#FAFAFA] border-l-[3px] border-black/20 rounded-r-xl">
+                <p className="font-medium text-black italic">
+                  "O Vida Alinhada não é apenas uma teoria. É o sistema prático que me trouxe de volta para o eixo. Se você está cansado de correr na direção errada, eu quero te mostrar o caminho de volta."
+                </p>
+              </div>
             </FadeIn>
           </div>
         </div>
@@ -463,29 +561,33 @@ function FAQ() {
 
 function CTA() {
   return (
-    <section className="py-32 px-6 text-center bg-[#111] text-white" id="checkout">
+    <section className="py-32 px-6 text-center bg-[#FAFAFA] border-t border-black/5" id="checkout">
       <div className="max-w-3xl mx-auto">
         <FadeIn>
           <h2 className="text-4xl md:text-5xl font-semibold tracking-tight mb-8 text-balance">
-            Se você trabalha muito, mas quer trabalhar com sentido, comece aqui.
+            O seu próximo passo.
           </h2>
         </FadeIn>
         <FadeIn delay={0.1}>
-          <p className="text-xl text-white/60 mb-12">
-            O realinhamento que sua mente precisa para voltar a ter paz.
+          <p className="text-lg md:text-xl text-black/60 mb-12 leading-relaxed max-w-2xl mx-auto">
+            Você já entendeu que o cansaço vem da falta de direção, não da falta de esforço. O <strong className="text-black font-medium">Vida Alinhada</strong> é o mapa para esse ajuste.
+            <br/><br/>
+            O acesso a este material foi pensado para não ser um obstáculo. Na verdade, <span className="italic text-black/80">o valor vai surpreender você.</span>
           </p>
         </FadeIn>
         <FadeIn delay={0.2}>
           <a 
             href="https://www.instagram.com/pabloveros/p/DTWWfJKjG4C/?img_index=2"
-            className="bg-white text-[#111] px-10 py-5 rounded-xl font-semibold text-lg hover:bg-white/90 transition-colors shadow-2xl shadow-white/10 flex items-center justify-center gap-3 mx-auto w-fit"
+            className="inline-flex bg-[#111] text-white px-10 py-4 rounded-xl font-medium text-lg hover:bg-black/80 transition-all shadow-xl shadow-black/10 items-center justify-center gap-3"
           >
-            Iniciar meu realinhamento
+            Descobrir o valor e acessar
             <ArrowRight className="w-5 h-5" />
           </a>
-          <p className="mt-6 text-sm text-white/40 flex items-center justify-center gap-2">
-            <Check className="w-4 h-4" /> Acesso imediato ao e-book
-          </p>
+          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 text-sm text-black/40 font-medium">
+            <span className="flex items-center gap-2"><Check className="w-4 h-4" /> Acesso imediato</span>
+            <span className="hidden sm:block w-1 h-1 rounded-full bg-black/20"></span>
+            <span className="flex items-center gap-2"><Check className="w-4 h-4" /> Leitura em qualquer dispositivo</span>
+          </div>
         </FadeIn>
       </div>
     </section>
@@ -546,6 +648,7 @@ export default function App() {
       <System />
       <FaithAndPurpose />
       <ForWhom />
+      <Testimonials />
       <Author />
       <FAQ />
       <CTA />
